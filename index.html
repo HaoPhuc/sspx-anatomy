@@ -2133,6 +2133,7 @@ window.__app = {
   // Where a part (or one piece) is on the page, as client px: [x, y] of its box's centre, for clicks in scenarios.
   screenPointOf: (part, i = 0) => toClient((iso.part ? boxOfPiece(piecesOf.get(part)[i]) : piecesOf.get(part)[i].userData.restBox).getCenter(new V3())),
   screenRectOf:projectedRect, setMode, setPhase, stepPhase, setLevel, setChart, showPane, applyShow, phases: PHASES, levels: LEVELS, partIn, onLevel: () => onLevel().map((pc) => pc.userData.part), claims: DOCS.SOURCES.filter((x) => x.claim).map((x) => x.id), setPlasma, renderInfo: () => ({ calls: lastCalls, triangles: lastTris }),
+  setHidden: (ids) => { hiddenParts.clear(); ids.forEach((id) => hiddenParts.add(id)); dirty = true; }, // for hub/render.mjs
   // A transparent render of what is shown, as a PNG data URL: no background, floor ring or labels (hub/render.mjs).
   capture: () => { post.uniforms.uBare.value = 1; const f = level().floorR; level().floorR = 0; placeCamera(); draw(); const url = canvas.toDataURL('image/png'); post.uniforms.uBare.value = 0; level().floorR = f; dirty = true; return url; },
   setView: (az, el, pad = 1.04, parts = null) => { goal.az = az; goal.el = el; const on = { t: insets().t, b: insets().b }; frameParts(parts ? parts.flatMap((id) => piecesOf.get(id)) : onLevel(), pad); setTo(view, goal); glide = null; touched = true; dirty = true; return on; },
