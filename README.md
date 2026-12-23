@@ -1,0 +1,69 @@
+# SSPX · Interactive anatomy
+
+A study page about SSPX, the Sustained Spheromak Physics Experiment at Lawrence Livermore National Laboratory (1999 to 2007). It tells the story of one pulse, shows a simplified 3D model, and gives the machine its place on the Lawson chart.
+
+Open `index.html` in a browser. There is no build step and nothing to install. `node checks/pack.mjs` writes one portable file, `SSPX.html`.
+
+**Reference only.** This is a study model, not an engineering model.
+
+## Using the page
+
+| To do this | Do this |
+| --- | --- |
+| Turn, move, zoom | Drag, right-drag, scroll. On a phone: drag, two fingers, pinch |
+| Follow a pulse | The arrows in the bar under the model, or Page Down: 7 steps, from the seed field to the fading ring |
+| Open the model | **Cutaway** (C), **Explode** (E), with a slider for the spread |
+| Show or hide the light | **Glow** (P) in the cutaway: gas, plasma, current and field lines |
+| Read about a part | Click it, then **Inspect component**, or press I |
+| Find a part | `/`, then type |
+| Read the story or the chart | **Story** and **Lawson chart** (L) in the top bar |
+| Change the look | The cube menu: Colour, Greyscale, Blueprint, Hologram |
+| Share a view | **Copy link** |
+
+## What is real and what is schematic
+
+| Published | Read off a drawing, to 1 or 2 cm | Illustrative |
+| --- | --- | --- |
+| Flux conserver, 0.5 m radius and height, 1.2 cm copper | Inner and outer electrode, all bias coils | Gas inlets, insulating break |
+| Tungsten lining, 0.1 mm (drawn thicker) | Vessel, slot, 32 posts, 16 ports | Capacitor banks and cables |
+| Ring radius 0.31 m, half thickness 0.17 m | Shape of the field lines | Plasma colour, glow and brightness |
+
+Glows, field lines and arrows are illustrations, not simulations.
+
+## Evidence
+
+Every value in `data.js` carries a tag. The page shows it as a chip; a source chip links to the source. `docs/evidence.md` gives the page, table or figure behind each value, and where sources disagree.
+
+| Tag | Meaning |
+| --- | --- |
+| `S1`, `S2`, … | A source that was opened and read |
+| `derived` | Calculated or counted from published material |
+| `assumed` | Chosen for the drawing |
+| `awaiting` | No public value was found. The page shows "Not found" |
+
+The chart curves are computed in `lawson.js` from published formulas. The points come from the tables of Wurzel and Hsu (S13). `node checks/lawson.mjs` tests the curves against published values.
+
+No photograph, drawing or CAD file from a source is included.
+
+## Open gaps
+
+- Inner electrode: material.
+- Bias coils: turns and currents.
+- Gas inlets: number and position. 4 are drawn.
+- Insulating break: material and size.
+- Vessel: material and height. The drawing stops above the bottom, so the bottom is left open.
+- Seed field: direction. Its lines have no arrow heads.
+- Why SSPX closed: no source read here says.
+
+## Files
+
+| File | Holds |
+| --- | --- |
+| `index.html` | Viewer: camera, drawing, controls, links |
+| `data.js` | All text, values, sources, steps, story and chart points |
+| `machine.js`, `kit.js` | The model and its geometry helpers |
+| `lawson.js` | The Lawson chart |
+| `workspace.css`, `study.css`, `fonts.css` | Look, layout, embedded fonts |
+| `vendor/` | Three.js r160 (MIT) |
+| `checks/` | Test suites, see `AGENTS.md` |
+| `hub/` | Transparent renders and the hub entry |

@@ -7,9 +7,10 @@ SSPX study page. Local only: nothing is pushed or published.
 - Page: one scale, 17 parts, 7 steps of a pulse, 10 story steps, Lawson chart. Opens in the cutaway.
 - Checks pass: data (release), curves, smoke, regress, study, workspace, exploded, phone, tablet, motion, offline copy, layout gates in four themes.
 - Independent review of numbers, drawing and page; findings fixed (docs/evidence.md, last section).
+- README.md, AGENTS.md and the hub folder (renders and hub entry).
 
 ## Next
-- README.md, AGENTS.md and the hub folder (renders and hub entry).
+- Nothing planned. Data gaps are listed in README.md.
 
 ## Good to know
 - Shape comes from one published section drawing (S8, Fig. 1), read to within 1 or 2 cm.

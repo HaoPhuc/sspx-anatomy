@@ -1,0 +1,8 @@
+{
+  "id": "sspx",
+  "shots": [
+    { "name": "cutaway", "js": "__app.setPhase('ring'); __app.setMode('cut'); __app.setPlasma(true); __app.setView(-68, 17, 1.02)", "widths": [1800, 900, 240] },
+    { "name": "exploded", "js": "__app.setMode('explode'); __app.setView(-68, 17, 1.02)", "widths": [1100] },
+    { "name": "spheromak", "js": "__app.setPhase('ring'); __app.setMode('cut'); __app.setPlasma(true); __app.setHidden(['vessel','bank','gas','sidecoils']); __app.setView(-68, 14, 1.04, ['conserver','lowcoils','outer','inner'])", "widths": [1100] }
+  ]
+}

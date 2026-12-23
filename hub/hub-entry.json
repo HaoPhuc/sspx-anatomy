@@ -1,0 +1,98 @@
+{
+  "note": "For the hub session. url, href and repo stay null until the owner publishes this study. code is the next free study number.",
+  "accent": "#6fc7b8",
+  "keyFigure": [
+    "525 eV",
+    "hottest electrons"
+  ],
+  "lawson": {
+    "name": "SSPX",
+    "year": 2007,
+    "shot": "17524",
+    "kind": "magnetic",
+    "T_keV": 0.5,
+    "ntau_s_m3": 2.2e+17,
+    "source": {
+      "title": "Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria, Table II",
+      "who": "Wurzel and Hsu",
+      "url": "https://arxiv.org/abs/2505.03834",
+      "accessed": "2026-12-22"
+    },
+    "caveat": "Ion temperature taken from the electrons. Hydrogen plasma. At 0.5 keV the point lies below the temperature where the magnetic curves begin."
+  },
+  "families": {
+    "code": "Study 0N",
+    "name": "Spheromak",
+    "deviceName": "SSPX",
+    "topology": "spheromak",
+    "fieldTag": "Field made by the plasma · Copper pot",
+    "accent": "#6fc7b8",
+    "keyFigure": [
+      "525 eV",
+      "hottest electrons"
+    ],
+    "hero": "/heroes/hero-sspx-cutaway.webp",
+    "heroSmall": "/heroes/hero-sspx-cutaway-900.webp",
+    "heroThumb": "/heroes/hero-sspx-cutaway-240.webp",
+    "heroAlt": "Schematic SSPX cutaway: a wide coaxial gun on top of a copper pot that holds a pink ring of plasma with blue field lines, inside a wide vessel with coils, and capacitor banks at the side",
+    "heroCaption": "SSPX · Gun-driven spheromak",
+    "status": "Local study",
+    "live": false,
+    "external": true,
+    "href": null,
+    "actionLabel": "Open 3D study",
+    "summary": "Spheromak experiment at Lawrence Livermore, 1999 to 2007. A gun as wide as the pot pushes plasma into copper walls, where it closes into a ring that makes most of its own field."
+  },
+  "devices": {
+    "id": "sspx",
+    "name": "SSPX",
+    "kind": "Spheromak",
+    "topology": "spheromak",
+    "sync": false,
+    "url": null,
+    "status": "local",
+    "description": "Schematic anatomy of the Sustained Spheromak Physics Experiment. Follow one pulse from the seed field to the closed ring, open and explode the gun, the copper pot and the coils, and see its place on the Lawson chart. Most sizes are read off one published drawing.",
+    "repo": null,
+    "thumb": "/heroes/sspx-cutaway.webp",
+    "thumbLabel": "Schematic SSPX cutaway with the gun, the copper pot, the plasma ring and the capacitor banks",
+    "views": {
+      "cutaway": {
+        "src": "/heroes/sspx-cutaway.webp",
+        "fit": "whole",
+        "label": "Cutaway",
+        "caption": "The plasma ring in its copper pot, below the coaxial gun. Colours are illustrative."
+      },
+      "exploded": {
+        "src": "/heroes/sspx-exploded.webp",
+        "fit": "whole",
+        "label": "Exploded",
+        "caption": "Inner electrode, gun and pot, vessel, coils and capacitor banks separated."
+      },
+      "detail": {
+        "src": "/heroes/sspx-spheromak.webp",
+        "fit": "whole",
+        "label": "Gun and pot",
+        "caption": "Gun current in gold, closed field in blue, open field lines in grey."
+      }
+    },
+    "specs": [
+      [
+        "Copper pot",
+        "1 m wide · 0.5 m high"
+      ],
+      [
+        "Gun current",
+        "more than 800 kA"
+      ],
+      [
+        "Capacitor banks",
+        "3.5 MJ"
+      ],
+      [
+        "Model scope",
+        "17 components · 1 scale"
+      ]
+    ],
+    "links": []
+  }
+}
