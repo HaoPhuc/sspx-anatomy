@@ -46,7 +46,7 @@ window.MachineGeometry = {
     each(gas, merge([nozzle(0.8, 8, 1.6), nozzle(8, 9.6, 3.4)]), ring(4, 22), 'steel', 'Inlets');
 
     const slot = piece('slot', 'Slot posts', 0, -16);
-    each(slot, tube([[58 * k, 0, Z(-D.slot)], [58 * k, 0, Z(D.slot)]], 1.1 * k, { straight: true, steps: 1, sides: 16 }), ring(24, 7.5), 'gold', 'Posts');
+    each(slot, block(3 * k, 3 * k, 2 * D.slot * k, [58 * k, 0, Z(0)]), ring(32, 10.75), 'gold', 'Posts'); // 32 squares on slide 6 of S10
 
     // ================= The gun =================
     const inner = piece('inner', 'Inner electrode', -150, -36);
@@ -65,21 +65,20 @@ window.MachineGeometry = {
     coil('sidecoils', 'Upper outside coil', 175, 62, 98, 105, 39, 45); coil('sidecoils', 'Lower outside coil', 175, 60, 98, 105, 19, 24);
     coil('lowcoils', 'Ring in the vessel', 175, 72, 76, 81, -26, -19);
     const flat = piece('lowcoils', 'Flat coil', 0, -62);
-    for (const [a, b] of [[22.5, 29], [30, 35], [36, 41.5]]) turned(flat, B(a, b, -31, -27.4), 'bronze', 'Windings');
+    for (const [a, b] of [[22.5, 26.5], [27.5, 31.5], [32.5, 36.5], [37.5, 41.5]]) turned(flat, B(a, b, -31, -27.4), 'bronze', 'Windings');
     const div = piece('lowcoils', 'Divertor coils', 0, -72);
     turned(div, B(19, 26, -41, -31.4), 'bronze', 'Windings'); turned(div, B(19, 26, -53, -42.6), 'bronze', 'Windings');
 
     // ================= Vessel and power =================
-    const vessel = piece('vessel', 'Vacuum vessel', 175, -62), portAt = ring(12, 7);
-    turned(vessel, B(84, 86, 9, 50), 'steel2', 'Wall'); turned(vessel, B(84, 86, -60, -9), 'steel2', 'Wall');
-    const stops = [...portAt.map((c) => c + 6), ...portAt.map((c) => c - 6)];
+    const vessel = piece('vessel', 'Vacuum vessel', 175, -62), portAt = ring(16, 22);
+    turned(vessel, B(84, 86, 8.1, 50), 'steel2', 'Wall'); turned(vessel, B(84, 86, -60, -8.1), 'steel2', 'Wall');
     for (const c of portAt) { // the wall between two ports, split where the cutaway opens it
-      const a0 = c + 6, a1 = c + 24, marks = [a0, ...[cut[0] + 360, cut[1] + 360, cut[0], cut[1]].filter((x) => x > a0 && x < a1), a1];
-      for (let i = 0; i + 1 < marks.length; i++) K.add(vessel, revolve(B(84, 86, -9, 9), marks[i], marks[i + 1], { seg: 120 }), 'steel2', 'Wall', { mode: front((marks[i] + marks[i + 1]) / 2) ? 'front' : undefined });
+      const a0 = c + 5.4, a1 = c + 17.1, marks = [a0, ...[cut[0] + 360, cut[1] + 360, cut[0], cut[1]].filter((x) => x > a0 && x < a1), a1];
+      for (let i = 0; i + 1 < marks.length; i++) K.add(vessel, revolve(B(84, 86, -8.1, 8.1), marks[i], marks[i + 1], { seg: 120 }), 'steel2', 'Wall', { mode: front((marks[i] + marks[i + 1]) / 2) ? 'front' : undefined });
     }
     turned(vessel, B(51.6, 94, 50, 55), 'steel2', 'Top plate', { ex: [0, 0, 150] });
     const pipe = (r0, r1, h0, h1) => { const g = revolve(box(r0 * k, r1 * k, h0 * k, h1 * k), 0, 360, { seg: 40 }); g.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI / 2)); g.translate(0, 0, Z(0)); return g; };
-    each(vessel, merge([pipe(8, 9.4, 84.4, 92), pipe(8, 11.6, 92, 94)]), portAt, 'steel', 'Ports');
+    each(vessel, merge([pipe(8, 11.5, 84.2, 87.2), pipe(8, 9.4, 87.2, 92), pipe(8, 11.6, 92, 94)]), portAt, 'steel', 'Ports');
 
     const yard = new THREE.Group(); yard.rotation.z = -22 * RAD; yard.position.set(196 * right[0] * k, 196 * right[1] * k, 0); K.root.add(yard); K.root.updateMatrixWorld(true);
     const bank = piece('bank', 'Capacitor banks', 0, 0, { parent: yard, apart: [115 * k, 104 * k, 0] }), low = -60;
@@ -89,12 +88,12 @@ window.MachineGeometry = {
     const mods = [], stand = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 10; j++) { const x = (12 + i * 11) * k, y = (-48 + j * 11) * k; mods.push(tube([[x, y, Z(low + 24)], [x, y, Z(low + 40)]], 3.6 * k, { straight: true, steps: 1, sides: 18 })); }
     stand.push(cube(23, 1.5, low + 22, 36, 112, 4)); for (const x of [8, 38]) for (const y of [-50, 53]) stand.push(cube(x, y, low + 10, 4, 4, 20));
     K.add(bank, merge(mods), 'gold', 'Modular bank'); K.add(bank, merge(stand), 'bolt', 'Table');
-    const cable = (y, side, z) => { // from a box to a flange of the gun; the far end is given in the machine's own directions
+    const cable = (y, side, z, x = -22, h = 42) => { // from a box to a flange of the gun; the far end is given in the machine's own directions
       const gunSide = (r, h) => yard.worldToLocal(V((r * right[0] - side * right[1]) * k, (r * right[1] + side * right[0]) * k, Z(h)));
-      return tube([V(-22 * k, y * k, Z(low + 42)), V(-22 * k, y * k, Z(low + 88)), gunSide(118, z + 6), gunSide(82, z + 2), gunSide(54, z)], 1.6 * k, { steps: 48, sides: 12 });
+      return tube([V(x * k, y * k, Z(low + h)), V(x * k, y * k, Z(low + 88)), gunSide(118, z + 6), gunSide(82, z + 2), gunSide(54, z)], 1.6 * k, { steps: 48, sides: 12 });
     };
-    K.add(bank, merge([cable(-44, -14, 124), cable(4, -4, 124)]), 'bolt', 'Cables', { ex: [0, 0, 120] });
-    K.add(bank, merge([cable(-22, 4, 115.5), cable(26, 14, 115.5)]), 'bolt', 'Cables', { ex: [0, 0, 120] });
+    K.add(bank, merge([cable(-44, -14, 124), cable(4, -4, 124), cable(-15, 6, 124, 12, 40)]), 'bolt', 'Cables', { ex: [0, 0, 120] });
+    K.add(bank, merge([cable(-22, 4, 115.5), cable(26, 14, 115.5), cable(18, 24, 115.5, 12, 40)]), 'bolt', 'Cables', { ex: [0, 0, 120] });
 
     // ================= Plasma, one glow for each step of the shot. Shapes, brightness and colour are illustrative. =================
     const plasma = piece('plasma', 'Plasma'), core = { r: (ri - 0.3) * k, z0: Z(D.bottom + 0.4), z1: Z(143) };
@@ -139,28 +138,30 @@ window.MachineGeometry = {
     // Conventional current: down the outer electrode, across the plasma, and up the inner electrode, the cathode (S6).
     const loop = piece('loop', 'Current path');
     const down = [[55, 115.5], [44.6, 115.5], [44.6, 80], [50.6, 72]], upward = [[33.2, 124], [55, 124]];
-    const path = (list, phases) => {
+    const path = (list, phases, s = 1) => { // s: thinner arrows for a smaller current
       const g = [];
       for (const f of both) {
         const pts = list.map(([r, z]) => at(r, f(r), z));
         for (let i = 0; i + 1 < pts.length; i++) {
           const d = pts[i + 1].clone().sub(pts[i]), len = d.length(), m = len > 210 ? 2 : len > 34 ? 1 : 0;
-          g.push(tube([pts[i], pts[i + 1]], 1.7, { straight: true, steps: 1, sides: 8 }));
-          for (let j = 0; j < m; j++) g.push(cone(pts[i].clone().addScaledVector(d, (j + 0.5) / m), d, 5, 14));
+          g.push(tube([pts[i], pts[i + 1]], 1.7 * s, { straight: true, steps: 1, sides: 8 }));
+          for (let j = 0; j < m; j++) g.push(cone(pts[i].clone().addScaledVector(d, (j + 0.5) / m), d, 5 * s, 14 * s));
         }
       }
-      K.add(loop, merge(g), 'drive', 'Current arrows', { sign: true, phases });
+      K.add(loop, merge(g), 'drive', 'Current arrows', { sign: true, cutOnly: true, phases });
     };
     path([...down, [50.6, 62], [33.2, 62], ...upward], ['spark']);
     path([...down, [50.6, 20], [40, 4], [24, 1.4], [10, 8], [9, 25], [25, 25], [33.2, 34], ...upward], ['push']);
     path([...down, [50.6, -8], [45.2, -20.2], [33, -25.6], [21, -25.6], [3, -20]], ['column', 'ring']);
     path([[3, 24.8], [25, 24.8], [33.2, 34], ...upward], ['column', 'ring']);
     // The return along the axis. In the Column step it bends into a corkscrew: the kink.
-    const back = (wide, phases, turns) => {
+    const back = (wide, phases, turns, s = 1) => {
       const p = Array.from({ length: 41 }, (_, i) => { const u = i / 40, a = 2 * Math.PI * turns * u - 1.2, w = wide * Math.sin(Math.PI * u); return V(w * k * Math.cos(a), w * k * Math.sin(a), Z(-20 + 44 * u)); });
-      K.add(loop, merge([tube(p, 2.6, { steps: 120, sides: 10 }), ...[11, 24, 35].map((i) => cone(p[i], p[i + 1].clone().sub(p[i - 1]), 7, 18))]), 'drive', 'Current arrows', { sign: true, phases });
+      K.add(loop, merge([tube(p, 2.6 * s, { steps: 120, sides: 10 }), ...[11, 24, 35].map((i) => cone(p[i], p[i + 1].clone().sub(p[i - 1]), 7 * s, 18 * s))]), 'drive', 'Current arrows', { sign: true, cutOnly: true, phases });
     };
     back(7, ['column'], 1); back(0, ['ring'], 1);
+    path([...down, [50.6, -8], [45.2, -20.2], [33, -25.6], [21, -25.6], [3, -20]], ['fade'], 0.62);
+    path([[3, 24.8], [25, 24.8], [33.2, 34], ...upward], ['fade'], 0.62); back(0, ['fade'], 1, 0.62);
 
     // The small line drawing beside the title: the gun above the round shell, and the doughnut in it.
     const drawing = { box: '-150 -170 300 340', svg: '<g opacity=".6"><path d="M-88-160V-90L-100-76V60Q-100 116-44 116H-30V150M88-160V-90L100-76V60Q100 116 44 116H30V150"/><path d="M-68-160V0Q-68 18-50 18H50Q68 18 68 0V-160"/></g><g class="bands"><ellipse cx="-62" cy="66" rx="32" ry="40"/><ellipse cx="62" cy="66" rx="32" ry="40"/><ellipse cx="-62" cy="66" rx="14" ry="18"/><ellipse cx="62" cy="66" rx="14" ry="18"/></g>' };

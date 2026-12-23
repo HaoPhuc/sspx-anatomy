@@ -120,7 +120,7 @@
     // `ex` is how far the sub-part moves when the piece is taken apart.
     function add(pc, g, tone, sub, o = {}) {
       const m = paint(g, tone, { part: pc.userData.part, glow: o.glow });
-      Object.assign(m.userData, { sub, ex: V(...(o.ex || [0, 0, 0])), mode: o.mode, phases: o.phases ? new Set(o.phases) : undefined, morph: o.morph, noInk: !!o.noInk, sign: !!o.sign });
+      Object.assign(m.userData, { sub, ex: V(...(o.ex || [0, 0, 0])), mode: o.mode, phases: o.phases ? new Set(o.phases) : undefined, morph: o.morph, noInk: !!o.noInk, sign: !!o.sign, cutOnly: !!o.cutOnly });
       pc.add(m);
       return m;
     }

@@ -6,9 +6,9 @@ SSPX study page. Local only: nothing is pushed or published.
 - Research: docs/evidence.md (sources S1 to S14, opened 2026-12-22).
 - Page: one scale, 17 parts, 7 steps of a pulse, 10 story steps, Lawson chart. Opens in the cutaway.
 - Checks pass: data (release), curves, smoke, regress, study, workspace, exploded, phone, tablet, motion, offline copy, layout gates in four themes.
+- Independent review of numbers, drawing and page; findings fixed (docs/evidence.md, last section).
 
 ## Next
-- Independent review of the numbers and the page, then fixes.
 - README.md, AGENTS.md and the hub folder (renders and hub entry).
 
 ## Good to know

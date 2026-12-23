@@ -902,6 +902,7 @@ function shownMesh(m){
  if(!inPhase(m,state.phase))return false;
  if(hiddenParts.has(id) && iso.part!==id)return false;
  if((isGas(m)||m.userData.sign) && (!state.plasma||(state.explode&&!level().signs)||iso.part) && iso.part!==id)return false;
+ if (m.userData.cutOnly && !iso.part && !state.cut && !state.explode)return false;
  if (!iso.part && state.cut&&!state.explode && (m.userData.mode==='front'||pc.userData.front) && state.select!==id)return false;
  if (iso.part===id && !iso.focus && state.cut && m.userData.mode==='front' && m.userData.keepCut)return false;
  return true;
@@ -1415,7 +1416,7 @@ function renderList(){
  list.replaceChildren();
  for(const g of DOCS.GROUPS){
   if(filter&&filter!==g.id)continue;
-  const parts=DOCS.PARTS.filter(p=>p.group===g.id&&(!q||[p.name,p.what,...subsOf(p.id).keys(),...p.specs.flat()].join(' ').toLowerCase().includes(q)));
+  const parts=DOCS.PARTS.filter(p=>p.group===g.id&&(!q||[p.name,p.what,p.know,...subsOf(p.id).keys(),...[...subsOf(p.id).keys()].map(s=>DOCS.SUBDOCS[sheetKey(p.id,s)]?.note),...p.specs.flat()].join(' ').toLowerCase().includes(q)));
   if(!parts.length)continue;
   const group=el('li','tg'),head=el('div','tg-head'),caret=el('span','caret',g.name),rows=el('ul');
   group.dataset.group=g.id;caret.append(el('span','group-count',parts.length));
@@ -1431,7 +1432,7 @@ function renderList(){
    b.classList.toggle('muted-row',hiddenParts.has(p.id));
    name.append(el('span','n',String(DOCS.PARTS.indexOf(p)+1).padStart(2,'0')),el('span','nm',p.name),el('span','cnt','×'+n));
    const facts=el('span','facts'),basis=el('span','basis '+p.basis);
-   basis.title=p.basis==='spec'?'Based on published parameters':'Illustrative geometry';
+   basis.title=p.basis==='spec'?'Based on published parameters':p.basis==='photo'?'Read off a published drawing':'Illustrative geometry';
    facts.append(basis,(p.count>1&&p.count!==n?p.count+', drawn as '+(n===1?'one set':n+' sets'):n+' '+(n===1?'piece':'pieces'))+(LEVELS.length>1?' · '+levelOf(piecesOf.get(p.id)[0].userData.level).name:''));
    const go=el('button','go');go.setAttribute('aria-label','Inspect '+p.name);
    go.innerHTML='<svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg>';
@@ -1554,7 +1555,7 @@ function reference(){
  for(const [n,why,t] of DOCS.NOT_DRAWN)box.append(el('p','',n+': '+why+cite(t)));
  box.append(el('h2','','Components'));
  for(const p of DOCS.PARTS)box.append(el('h2','',p.name),el('p','',p.what),specTable(p.specs),el('p','',p.know));
- for(const d of Object.values(DOCS.SUBDOCS))box.append(el('h3','',d.title),specTable(d.rows),el('p','',d.note));
+ for(const [k,d] of Object.entries(DOCS.SUBDOCS)){const own=partById.get(k.split('|')[0]);box.append(el('h3','',(own?own.name+': ':'')+d.title),specTable(d.rows),el('p','',d.note))}
  box.append(el('h2','','Sources'));
  for(const s of DOCS.SOURCES){const a=el('a','',s.id+' · '+s.title);a.href=s.url;box.append(a,el('p','',s.gives))}
  return box;
@@ -1708,7 +1709,7 @@ function renderRecord() {
   title.append(meta,el('h2','',p.name+(n>1?' ×'+n:'')));tile.append(thumb(p),title);head.append(tile);
   if (iso.focus) head.append(el('p', 'chip', iso.focus.userData.label));
   box.append(head);
-  const basisNote=el('p','sourceNote',p.basis==='spec'?'Main sizes follow published values; the shape is simplified.':'Schematic: position and shape are illustrative.');
+  const basisNote=el('p','sourceNote',p.basis==='spec'?'Main sizes follow published values; the shape is simplified.':p.basis==='photo'?'Size and place are read off a published drawing; the shape is simplified.':'Schematic: position and shape are illustrative.');
   if(!iso.part&&state.selPiece)head.append(el('span','chip',state.selPiece.userData.label));
   if(!iso.part){const b=el('button','primary','Inspect component');b.onclick=()=>{inspect(id,state.selPiece);collapsePanel()};box.append(b)}
   if(iso.apart){

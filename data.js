@@ -29,27 +29,27 @@
   ], 'The field tries to push into the copper. That starts currents in the copper which push back, and so they keep the plasma centred. The slot round the middle splits the pot in two.', 'spec', { countNote: 'One pot, drawn as two halves.', pieces: { 'Upper half': [['Joined to', 'The outer electrode: one conductor', 'S6']], 'Lower half': [['Opening at the bottom', '0.3 m across, read off a figure', fig]] } });
   sheet('conserver', 'Copper shell', [['Thickness', '1.2 cm', 'S3'], ['Shape', 'Read off a figure', fig]], 'The lower half has a rounded corner and an opening in the floor.');
   sheet('conserver', 'Tungsten layer', W, Wnote);
-  part('slot', 'Slot posts', 'shell', 24, '#eca049', 'A gap runs all round the middle of the flux conserver, so that instruments can look in. Posts carry the electric current across it.', [
-    ['Height of the slot', 'about 5 cm, read off a figure', fig], ['Number of posts', null, u], ['Size of the posts', null, u],
-  ], 'Light, lasers and probes all enter here. Each gap lets a little magnetic field leak out, so holes in the wall are a compromise.', 'assumed', { countNote: 'The number was not found. 24 are drawn.' });
-  sheet('slot', 'Posts', [['Drawn number', '24', a]], 'Illustrative.');
+  part('slot', 'Slot posts', 'shell', 32, '#eca049', 'A gap runs all round the middle of the flux conserver, so that instruments can look in. Posts carry the electric current across it.', [
+    ['Height of the slot', 'about 5 cm, read off a figure', fig], ['Number of posts', '32, counted on a figure', ['S10', d]], ['Width of a post', 'about 3 cm, read off a figure', ['S10', d]],
+  ], 'Light, lasers and probes all enter here. Each gap lets a little magnetic field leak out, so holes in the wall are a compromise. The figure shows 32 squares in the slot and does not name them. A later slide calls the supports there posts (S10).', 'photo', { countNote: '32 posts, drawn as one set.' });
+  sheet('slot', 'Posts', [['Drawn height', '5 cm', a]], 'Drawn evenly spaced. On the figure, one stands a little aside to leave room for optics.');
   part('vessel', 'Vacuum vessel', 'shell', 1, '#939eaf', 'A wide tank round the lower part of the machine. It keeps the air out. The upper part of the gun sticks out through its lid.', [
     ['Inner diameter', 'about 1.7 m, read off a figure', fig], ['Lowest pressure', '10⁻⁹ torr', 'S5'], ['Baking', '165 °C for about 100 hours', 'S6'], ['Material', null, u], ['Height', null, u],
-  ], 'Clean walls matter. Oxygen in the plasma radiates heat away. Baking, glow discharges and a thin layer of titanium removed it (S6, S3).');
+  ], 'Clean walls matter. Oxygen in the plasma radiates heat away. Baking, glow discharges and a thin layer of titanium removed it (S6, S3).', 'photo');
   sheet('vessel', 'Wall', [['Drawn thickness', '2 cm, read off a figure', fig]], 'The published drawing stops before the bottom of the tank, so the bottom is left open here.');
   sheet('vessel', 'Top plate', [['Drawn thickness', '5 cm, read off a figure', fig]], 'The flux conserver hangs through it. Small ports on the plate are left out.');
-  sheet('vessel', 'Ports', [['Drawn number', '12', a], ['Drawn opening', '16 cm, read off a figure', fig]], 'The real tank has ports of several sizes at the middle height (S10, slide 6).');
+  sheet('vessel', 'Ports', [['Drawn number', '16, counted on a figure', ['S10', d]], ['Drawn opening', '16 cm, read off a figure', fig]], 'The real tank has ports of several sizes at the middle height (S10, slide 6).');
 
   // ---------- gun ----------
   part('inner', 'Inner electrode', 'gun', 1, '#d6d9df', 'A hollow metal cylinder with a round bottom. It is the negative electrode. The current of the plasma flows up into it.', [
     ['Radius', '0.34 m, read off a figure', fig], ['Role', 'Cathode (negative)', 'S6'], ['Voltage put on it', '−7 to −10 kV', 'S6'], ['Bottom', '0.24 m above the middle of the pot', fig], ['Current-carrying area', 'about 0.5 m²', 'S8'], ['Material', null, u],
-  ], 'It is almost as wide as the flux conserver. A wide electrode spreads the current, so that each patch of metal suffers less (S11). The silver colour is only a label.');
+  ], 'It is two thirds as wide as the flux conserver, which is wide for such a gun (S3). A wide electrode spreads the current, so that each patch of metal suffers less (S11). The silver colour is only a label.', 'photo');
   sheet('inner', 'Electrode', [['Outer radius', '0.34 m, read off a figure', fig], ['Drawn wall', '1.6 cm', a]], 'The rounded bottom faces the plasma.');
   sheet('inner', 'Coil support', [['Drawn size', 'Read off a figure', fig]], 'A simplified stand for the solenoid and the two gun coils.');
   sheet('inner', 'Top flange', [['Shape', 'Illustrative', a]], 'The negative cables connect here.');
   part('outer', 'Outer electrode', 'gun', 1, '#cc6637', 'The outside wall of the gun. It goes straight on into the flux conserver: electrically, the two are one piece.', [
     ['Radius', '0.50 m, 0.44 m at the top, read off a figure', fig], ['Gap to the inner electrode', '0.16 m', ['S3', d]], ['Role', 'Anode (positive)', ['S6', d]], ['Current-carrying area', 'about 1.5 m² with the flux conserver', 'S8'],
-  ], 'There is no narrow nozzle between gun and pot. In an older machine, CTX, the gun was much smaller than the pot (S5).');
+  ], 'There is no narrow nozzle between gun and pot. In an older machine, CTX, the gun was much smaller than the pot (S5).', 'photo');
   sheet('outer', 'Copper wall', [['Drawn thickness', '1.2 cm, as the flux conserver', a]], 'The narrower top follows the figure in S8.');
   sheet('outer', 'Tungsten layer', W, Wnote);
   sheet('outer', 'Top flange', [['Shape', 'Illustrative', a]], 'The positive cables connect here.');
@@ -61,51 +61,51 @@
     ['Amount', 'about 2 torr-litres of hydrogen', 'S3'], ['Time before the pulse', 'about 0.25 ms', 'S3'], ['Number', null, u], ['Position', null, u],
   ], 'Two torr-litres is about 2.6 millilitres of gas at normal pressure: half a teaspoon.', 'assumed', { countNote: 'The number was not found. 4 are drawn.' });
   sheet('gas', 'Inlets', [['Drawn number', '4', a], ['Drawn place', 'At the shoulder of the outer electrode', a]], 'The figure in S8 shows small ports there, but does not say what they are for.');
-  part('bank', 'Capacitor banks', 'gun', 3, '#34818e', 'Three banks charge slowly and then empty through the gun in thousandths of a second. The first one forms the plasma, the others keep it going.', [
+  part('bank', 'Capacitor banks', 'gun', 3, '#34818e', 'Three banks charge slowly and then empty through the gun in thousandths of a second. The first one forms the plasma and the second keeps it going. The third could help with either.', [
     ['Formation bank', '0.5 MJ at 10 kV', ['S3', 'S7']], ['Sustainment bank', '1.5 MJ at 5 kV', ['S3', 'S7']], ['Modular bank', '1.5 MJ: 30 modules of 50 kJ at 5 kV', 'S10'], ['All together', '3.5 MJ', 'S10'], ['Highest formation current', 'more than 800 kA', 'S10'], ['Highest sustaining current', '550 kA', 'S10'], ['Size', null, u],
-  ], 'The modules could fire one after another. So the team could shape the current: one long pulse, or several short ones (S7).', 'spec', { countNote: '3 banks, drawn as one set.' });
+  ], 'The modules could fire one after another. So the team could shape the current: a longer and stronger start, or several short pulses (S7). These highest values came from different pulses (S10).', 'assumed', { countNote: '3 banks, drawn as one set.' });
   sheet('bank', 'Formation bank', [['Energy', '0.5 MJ', 'S3'], ['Voltage', '10 kV', 'S3'], ['Capacitance', '10 mF', 'S10'], ['Drawn boxes', '2', a]], 'Boxes and places are illustrative.');
   sheet('bank', 'Sustainment bank', [['Energy', '1.5 MJ', 'S3'], ['Voltage', '5 kV', 'S3'], ['Capacitance', '120 mF', 'S10'], ['Drawn boxes', '3', a]], 'Boxes and places are illustrative.');
   sheet('bank', 'Modular bank', [['Modules', '30', 'S10'], ['Each', '50 kJ, up to 50 kA', ['S7', 'S10']]], 'Added in 2006, at first with 15 modules (S7). Module size is illustrative.');
   sheet('bank', 'Table', [['Shape', 'Illustrative', a]], 'Only there to hold the modules.');
-  sheet('bank', 'Cables', [['Drawn number', '4', a]], 'They lead to the two top flanges.');
+  sheet('bank', 'Cables', [['Drawn number', '6', a]], 'They lead from the three banks to the two top flanges.');
 
   // ---------- coils ----------
   const coilNote = 'All of its nine coils are rings round the upright axis. There are no coils like those that ring a tokamak’s doughnut.';
   part('solenoid', 'Solenoid', 'coils', 1, '#ce8047', 'A long coil inside the inner electrode. It makes most of the seed field before the pulse.', [
     ['Place', 'Inside the inner electrode', 'S8'], ['Radius', '0.25 to 0.27 m, read off a figure', fig], ['Current', null, u], ['Turns', null, u],
-  ], 'SSPX has nine bias coils, and each can be set on its own (S5, S10). ' + coilNote);
+  ], 'SSPX has nine bias coils, and each can be set on its own (S5, S10). ' + coilNote, 'photo');
   sheet('solenoid', 'Winding', [['Drawn length', '0.73 m, read off a figure', fig]], 'Single turns are not drawn.');
   part('guncoils', 'Gun coils', 'coils', 2, '#ce8047', 'Two small coils near the bottom of the inner electrode. They shape the seed field at the mouth of the gun.', [
     ['Place', 'Inside the inner electrode', 'S8'], ['Radius of the large one', '0.25 to 0.29 m, read off a figure', fig], ['Radius of the small one', '0.17 to 0.19 m, read off a figure', fig], ['Current', null, u],
-  ], 'With these coils the seed field could reach into the flux conserver. That setting is called modified flux, and it gave the best results (S6, S10).', 'assumed', { pieces: { 'Large gun coil': [['Height', '0.37 m above the middle', fig]], 'Small gun coil': [['Height', '0.32 m above the middle', fig]] } });
+  ], 'In the setting called modified flux, part of the seed field reached down into the flux conserver. It gave the best results (S3, S10).', 'photo', { pieces: { 'Large gun coil': [['Height', '0.37 m above the middle', fig]], 'Small gun coil': [['Height', '0.32 m above the middle', fig]] } });
   sheet('guncoils', 'Windings', [['Shape', 'Read off a figure', fig]], 'Single turns are not drawn.');
   part('sidecoils', 'Outside coils', 'coils', 2, '#ce8047', 'Two large rings outside the vacuum vessel. They trim the seed field from the outside.', [
     ['Place', 'Outside the vacuum vessel', 'S8'], ['Radius', '0.98 to 1.05 m, read off a figure', fig], ['Current', null, u],
-  ], 'Early drawings show a different set of outside coils. The late set is drawn here (S2, S8).', 'assumed', { pieces: { 'Upper outside coil': [['Height', '0.42 m above the middle', fig]], 'Lower outside coil': [['Height', '0.22 m above the middle', fig]] } });
+  ], 'Early drawings show a different set of outside coils. The late set is drawn here (S2, S8).', 'photo', { pieces: { 'Upper outside coil': [['Height', '0.42 m above the middle', fig]], 'Lower outside coil': [['Height', '0.22 m above the middle', fig]] } });
   sheet('sidecoils', 'Windings', [['Shape', 'Read off a figure', fig]], 'Their supports are left out.');
   part('lowcoils', 'Lower coils', 'coils', 4, '#ce8047', 'One ring in the vessel, one flat coil under the floor and two round the opening. They steer the field lines that leave at the bottom.', [
     ['Place', 'Below and beside the flux conserver', 'S8'], ['Radius of the divertor coils', '0.19 to 0.26 m, read off a figure', fig], ['Current', null, u],
-  ], 'The split into 1 + 2 + 2 + 4 coils was counted from the drawing. The sources give only the total: nine (S5, S10).', 'assumed', { countNote: '4 coils: one ring, one flat coil and two round the opening.', pieces: { 'Ring in the vessel': [['Radius', '0.76 to 0.81 m, read off a figure', fig]], 'Flat coil': [['Drawn rings', '3, one coil', a]], 'Divertor coils': [['Number', '2, one above the other', fig]] } });
+  ], 'SSPX had nine bias coils: one solenoid, two gun coils, two outside coils and these four. The coil numbers on a slide support this count (S10).', 'photo', { countNote: '4 coils: one ring, one flat coil and two round the opening.', pieces: { 'Ring in the vessel': [['Radius', '0.76 to 0.81 m, read off a figure', fig]], 'Flat coil': [['Drawn rings', '4, one coil in four sections', ['S10', d]]], 'Divertor coils': [['Number', '2, one above the other', fig]] } });
   sheet('lowcoils', 'Windings', [['Shape', 'Read off a figure', fig]], 'Coil boxes and supports are left out.');
 
   // ---------- plasma ----------
   part('plasma', 'Spheromak plasma', 'plasma', 1, '#f6509e', 'A doughnut of hot hydrogen. Currents inside it make most of the field that holds it. Nothing solid stands in its hole.', [
-    ['Radius of the ring', '0.31 m', 'S10'], ['Half thickness', '0.17 m', 'S10'], ['Half thickness, other papers', '0.23 m', ['S6', 'S7']], ['Highest electron temperature', '525 eV', 'S8'], ['Ion temperature, other pulses', '100 to 200 eV', 'S8'], ['Density', '1 to 2 × 10²⁰ m⁻³', 'S10'], ['How long it lasts', 'less than 12 ms', 'S10'], ['How long it keeps its heat', 'about 1 ms', 'S8'], ['Volume', 'about 0.2 m³', 'S10'],
-  ], 'The drawing uses 0.17 m, because a ring of 0.31 + 0.23 m would not fit in a pot of 0.5 m. 1 ms was worked out for the best pulses, with ions assumed as hot as electrons. The pink colour and the shapes are illustrative.', 'spec');
+    ['Radius of the ring', '0.31 m', 'S10'], ['Half thickness', '0.17 m', 'S10'], ['Half thickness, other papers', '0.23 m', ['S6', 'S7']], ['Highest electron temperature', '525 eV', 'S8'], ['Ion temperature, other pulses', '100 to 200 eV', 'S8'], ['Density', '1 to 2 × 10²⁰ m⁻³', 'S10'], ['Density in the hottest pulses', '2 to 3 × 10²⁰ m⁻³', 'S8'], ['How long it lasts', 'less than 12 ms', 'S10'], ['How long it keeps its heat', 'about 1 ms', 'S8'], ['Volume', 'about 0.2 m³', 'S10'],
+  ], 'The drawing uses 0.17 m, because a ring of 0.31 + 0.23 m would not fit in a pot of 0.5 m. 1 ms was worked out for the best pulses, with ions assumed as hot as electrons. These highest values came from different pulses (S10). The pink colour and the shapes are illustrative.', 'spec');
   sheet('plasma', 'Hydrogen gas', [['Colour', 'Artistic', a]], 'The gas is invisible before the pulse.');
   sheet('plasma', 'First plasma', [['Place', 'Between the electrodes', 'S3'], ['Exact height', null, u]], 'The height is illustrative.');
   sheet('plasma', 'Moving bubble', [['Direction', 'Down, out of the gun', 'S11']], 'High-speed pictures show plasma ballooning out of the gun and reaching the floor within microseconds (S11).');
-  sheet('plasma', 'Central column', [['Shape', 'Illustrative', a]], 'In the pictures the column forms on the axis and then bends (S11).');
+  sheet('plasma', 'Central column', [['Shape', 'Illustrative', a]], 'In the pictures the column forms on the axis and then bends, which is called a kink (S11).');
   sheet('plasma', 'Spheromak', [['Ring radius', '0.31 m', 'S10'], ['Drawn height', '0.42 m, read off a figure', fig]], 'Brightest where it is hottest. The real edge is not sharp.');
   sheet('plasma', 'Fading spheromak', [['Brightness', 'Illustrative', a]], 'The field fades even while the gun still feeds the edge (S6).');
   part('seed', 'Seed field', 'plasma', 1, '#58c7e6', 'Before each pulse the coils set up a weak field that joins the two electrodes. The gun later stretches these lines and winds them up.', [
-    ['Largest amount', '75 mWb', 'S10'], ['In the first years', '35 mWb', 'S10'], ['Direction of the lines', null, u],
+    ['Largest amount', '75 mWb', 'S10'], ['Older value in the same table', '35 mWb', 'S10'], ['Quoted in 2005', 'up to 50 mWb', 'S6'], ['Direction of the lines', null, u],
   ], 'The papers call it bias flux or gun flux. The lines carry no arrow heads, because the sources read do not give the direction.');
   sheet('seed', 'Field lines', [['Shape', 'Simplified from a calculation', ['S8', d]]], 'They follow the calculated field of pulse 17524 (S8, Fig. 1b). Lines higher in the gun are left out.');
   part('closed', 'Closed field', 'plasma', 1, '#58c7e6', 'Field lines that run round and round inside the doughnut without touching a wall. They hold the heat.', [
     ['Field the long way, strongest', '1.1 T', 'S10'], ['Field the short way, at the edge', '0.6 T', 'S10'], ['Magnetic energy', '84.5 kJ', 'S10'],
-  ], 'The real lines are spirals. They go round both ways at once, and the drawing splits them in two. Closed rings are an average picture: shaking plasma can break them up.');
+  ], 'The real lines are spirals. They go round both ways at once, and the drawing splits them in two. Closed rings are an average picture: shaking plasma can break them up. These highest values came from different pulses (S10).');
   sheet('closed', 'Short way round', [['Shape', 'Illustrative', a]], 'Called the poloidal field. No arrow heads: the direction was not found.');
   sheet('closed', 'Long way round', [['Direction', 'Anticlockwise seen from above', d]], 'Called the toroidal field. Its direction follows from the current, which flows up the axis into the negative electrode.');
   part('open', 'Open field', 'plasma', 1, '#b7c4d6', 'Field lines that start on the inner electrode and end on the wall. They wrap the doughnut and pass through its hole. The gun drives its current along them.', [
@@ -114,7 +114,7 @@
   sheet('open', 'Open lines', [['Drawn number', 'Illustrative', a]], 'Some leave through the opening in the floor, the divertor.');
   part('loop', 'Current path', 'plasma', 1, '#ffb547', 'The arrows show the current of the gun: down the outer wall, across or round the plasma, and back up into the inner electrode.', [
     ['Highest formation current', 'more than 800 kA', 'S10'], ['Highest sustaining current', '550 kA', 'S10'], ['Current inside the doughnut', '800 kA', 'S10'], ['Same current in another paper', 'about 1 MA', 'S8'],
-  ], 'The current in the doughnut is not measured directly. It is worked out from the field at the wall. That is one reason why papers differ.');
+  ], 'The current in the doughnut is not measured directly. It is worked out from the field at the wall. That is one reason why papers differ. These highest values came from different pulses (S10).');
   sheet('loop', 'Current arrows', [['Direction', 'Toward the negative electrode', ['S6', d]]], 'Arrows follow the usual rule: from plus to minus.');
 
   const JOINS = [
@@ -132,7 +132,7 @@
     ['vessel', 'lowcoils', 'One coil ring stands inside the vessel.', 'S8'],
     ['conserver', 'lowcoils', 'Two coils surround the opening in the floor.', 'S8'],
     ['solenoid', 'seed', 'The solenoid makes most of the seed field.', 'S2'],
-    ['plasma', 'conserver', 'Currents in the copper keep the plasma in place.', 'S11'],
+    ['plasma', 'conserver', 'Currents in the copper keep the plasma in place.', 'S4'],
     ['plasma', 'closed', 'The closed field holds the plasma.', 'S4'],
     ['closed', 'open', 'The open lines wrap the closed ones.', 'S8'],
     ['open', 'inner', 'Open lines start on the inner electrode.', 'S8'],
@@ -176,7 +176,7 @@
 
   const MACHINE = {
     id: 'sspx', name: 'SSPX', model: 'Spheromak', kind: 'Spheromak experiment, 1999 to 2007', operator: 'LLNL, Livermore, USA',
-    intro: ['SSPX blew a ring of hot plasma out of an electric gun into a copper pot. The ring, called a spheromak, makes most of its own magnetic field. So it needs no magnet coils round the doughnut and nothing solid through the hole. The team studied how long such a ring can keep its heat.', ['S4', 'S6', 'S11']],
+    intro: ['SSPX pushed hot plasma out of an electric gun into a copper pot, where it closed into a ring. The ring, called a spheromak, makes most of its own magnetic field. So it needs no coils wound round the doughnut, as a tokamak has, and nothing solid through the hole. The coils drawn here only set up a weak seed field. The team studied how long such a ring can keep its heat.', ['S4', 'S6', 'S11']],
     scope: 'Reference only. This is a study model, not an engineering model. It shows SSPX as it was in about 2006 and 2007. The size of the flux conserver, its copper thickness and the ring radius are published. Most other sizes are read off one published drawing, to within 1 or 2 cm. The gas inlets, the insulating break, the posts and the power supplies are illustrative.',
     startCut: true, draft: 'SSPX · SPHEROMAK', file: 'sspx-reference.html',
     key: [{ part: 'conserver', row: 'Radius', label: 'Pot radius', num: '0.5', unit: 'm' }, { part: 'loop', row: 'Highest formation current', label: 'Gun current', num: '> 800', unit: 'kA' }, { part: 'plasma', row: 'Highest electron temperature', label: 'Hottest electrons', num: '525', unit: 'eV' }, { part: 'plasma', row: 'How long it keeps its heat', label: 'Keeps heat for', num: '≈ 1', unit: 'ms' }],
@@ -199,33 +199,33 @@
 
   const STORY = [
     { title: 'A doughnut that holds itself', text: 'A tokamak needs large coils round its doughnut and a coil through the hole. A spheromak makes most of that field with currents in the plasma itself. That could make a smaller and simpler power plant, if the plasma keeps its heat.', tags: ['S4', 'S11'], show: { phase: 'ring', mode: 'cut', part: 'closed' } },
-    { title: 'Why Livermore built it', text: 'Spheromak research had almost stopped. In the 1990s, old data from Los Alamos were studied again. They suggested that the core had kept its heat up to ten times better than people thought. Design of SSPX began in 1997, to test this.', tags: ['S11', 'S1'], show: { phase: 'ring', mode: 'cut' } },
+    { title: 'Why Livermore built it', text: 'Livermore’s own spheromak work had stopped in 1982. In the 1990s, old data from Los Alamos were studied again. They suggested that the core had kept its heat up to ten times better than people thought. Design of SSPX began in 1997, to test this.', tags: ['S11', 'S1'], show: { phase: 'ring', mode: 'cut' } },
     { title: 'A copper pot', text: 'The plasma lives in a copper pot, 1 m wide and half a metre high. Field cannot enter the copper during a short pulse, so the pot shapes and centres the plasma. A thin tungsten layer keeps copper atoms out.', tags: ['S3', 'S10', 'S11'], show: { phase: 'seed', mode: 'cut', part: 'conserver' } },
     { title: 'A gun as wide as the pot', text: 'The gun is two cylinders, one inside the other. Earlier guns were narrow. This one is as wide as the pot, which spreads the current over more metal. The current pushes the plasma down once it is strong enough to stretch the seed field.', tags: ['S3', 'S11', 'S6'], show: { phase: 'push', mode: 'cut', part: 'loop' } },
     { title: 'From twist to ring', text: 'The current runs back up the axis as a column. The column bends, and field lines break and join. The shaking plasma then settles into the calmest shape its twist allows. That shape, the Taylor state, is the doughnut.', tags: ['S6', 'S8'], show: { phase: 'column', mode: 'cut', part: 'loop' } },
     { title: 'From 20 to 525 electronvolts', text: 'The first pulses in 1999 made no plasma at all. The first plasma reached 20 eV. Clean walls, better seed fields and longer pulses raised this to 120, 350 and finally 525 eV. The team called that the hottest spheromak so far.', tags: ['S11', 'S3', 'S6', 'S8'], show: { phase: 'ring', mode: 'cut', part: 'plasma' } },
-    { title: 'Field or heat', text: 'This was the main lesson. Driving the gun harder builds more field, but it shakes the plasma and heat runs out along broken field lines. The best heat keeping came with a gentler drive, while the field slowly faded. SSPX never had both at once.', tags: ['S10', 'S8'], show: { phase: 'fade', mode: 'cut', part: 'open' } },
-    { title: 'A bank in pieces', text: 'From 2006, thirty separate capacitor modules let the team shape the current. Several short pulses built the field up in steps. Each step also cooled the plasma.', tags: ['S7', 'S10', 'S8'], show: { phase: 'seed', mode: 'full', part: 'bank' } },
+    { title: 'Building field or keeping heat', text: 'This was the main lesson. Driving the gun harder builds the field, but it shakes the plasma, and heat runs out along broken field lines. The best heat keeping came with a gentler drive, while the field slowly faded. The hottest pulses did have some of the strongest fields. The hard part was to build field and keep heat at the same moment.', tags: ['S10', 'S8'], show: { phase: 'fade', mode: 'cut', part: 'open' } },
+    { title: 'A bank in pieces', text: 'From 2006, separate capacitor modules, first fifteen and later thirty, let the team shape the current. A longer first pulse gave a stronger field. Several short pulses built the field up in steps. Each step also cooled the plasma.', tags: ['S7', 'S10', 'S8'], show: { phase: 'seed', mode: 'full', part: 'bank' } },
     { title: 'The end', text: 'The last pulses were fired in September 2007, with a pot made 10 cm higher. Heating with beams of fast atoms had been planned for 2008. The team also proposed a machine twice as large. No source read for this page says why SSPX closed.', tags: ['S10'], show: { phase: 'seed', mode: 'explode' } },
-    { title: 'What stayed open', text: 'A power plant would need plasma twenty times hotter, or more, held steady. SSPX did not show a way to build the field and keep the heat at the same time. The SSPX papers read for this page end in 2008, so later work elsewhere is not covered.', tags: ['S11', 'S10', d], show: { phase: 'ring', mode: 'cut' } },
+    { title: 'What stayed open', text: 'A power plant would need plasma twenty times hotter, or more, held steady. SSPX did not show a way to build the field and keep the heat at the same time. The SSPX papers cited on this page end in 2008, so later work elsewhere is not covered.', tags: ['S11', 'S10', d], show: { phase: 'ring', mode: 'cut' } },
   ];
 
   const pt = (id, name, label, year, T, nt, kind, note, at, x = {}) => ({ id, name, label, year, T, nt, kind, note, tags: ['S13'], at, ...x });
   const LAWSON = {
     text: [
       ['The SSPX point is pulse 17524, from 2007: 0.5 keV and 2.2 × 10¹⁷ m⁻³ s.', ['S13', 'S12']],
-      ['Its density × time is about 150 times below JET’s, and its plasma is about 37 times colder. At 0.5 keV no curve lies above the point: at that temperature a plasma of deuterium and tritium radiates more than fusion can give back, however dense it is.', ['S13', 'S12', d]],
-      ['Two cautions. The ion temperature of this pulse was not measured: it was set equal to the electron temperature. In other pulses the ions were colder, at 0.1 to 0.2 keV. The time, 1 ms, rests on the same assumption.', ['S12', 'S8']],
+      ['Its density × time is about 150 times below JET’s, and its plasma is about 37 times colder. Neither magnetic curve reaches as low as 0.5 keV: there, a plasma of deuterium and tritium radiates more than fusion can give back, however dense it is. The dotted curve is for laser fusion and does not apply to SSPX.', ['S13', 'S12', d]],
+      ['Two cautions. The ion temperature of this pulse was not measured: it was set equal to the electron temperature. In some cooler pulses the ions were measured: they reached 0.1 to 0.2 keV and followed the electrons closely. The time, 1 ms, rests on the same assumption.', ['S12', 'S8']],
       ['SSPX used hydrogen, not fusion fuel. The point compares the quality of the plasma, not energy that was made. The two magnetic curves are for an ideal plasma: evenly hot, clean, and with all heating absorbed. Real machines need more.', ['S3', 'S12']],
     ],
     points: [
       pt('sspx', 'SSPX, pulse 17524', 'SSPX 2007', 2007, 0.5, 2.2e17, 'magnetic', 'Ion temperature taken from the electrons.', [14, 5, 'start'], { own: true, atSmall: [12, 5, 'start'] }),
-      pt('ctx', 'CTX, 1990', 'CTX 1990', 1990, 0.18, 9.0e15, 'magnetic', 'An earlier spheromak at Los Alamos.', [12, 5, 'start']),
+      pt('ctx', 'CTX, Los Alamos', 'CTX 1990', 1990, 0.18, 9.0e15, 'magnetic', 'An earlier spheromak.', [12, 5, 'start']),
       pt('iter', 'ITER (planned)', 'ITER (planned)', null, 20, 3.7e20, 'magnetic', 'A projection, not a result.', [-12, 4, 'end'], { projected: true, quiet: true, short: 'ITER plan', atSmall: [12, 4, 'start'] }),
       pt('jet', 'JET, pulse 26087', 'JET', 1991, 18.6, 3.3e19, 'magnetic', 'Tokamak. Peak values. Its best scientific gain was about 0.64, below breakeven (S12).', [0, 24, 'middle'], { atSmall: [0, 21, 'middle'] }),
       pt('w7x', 'W7-X, 20171207.006', 'W7-X', 2017, 3.5, 1.8e19, 'magnetic', 'Stellarator.', [12, 4, 'start']),
       pt('t3', 'T-3', 'T-3', 1969, 0.3, 6.8e16, 'magnetic', 'Early tokamak.', [12, 6, 'start']),
-      pt('nif', 'NIF, shot N210808', 'NIF 2021', 2021, 10.9, 1.4e21, 'pulsed', 'Laser fusion. Time is the full burn length.', [12, 4, 'start']),
+      pt('nif', 'NIF, shot N210808', 'NIF 2021', 2021, 10.9, 1.4e21, 'pulsed', 'Laser fusion. Time is the width of the burn at half its peak.', [12, 4, 'start']),
     ],
   };
 

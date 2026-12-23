@@ -293,3 +293,13 @@ Comparison row, same tables: CTX, spheromak, 1990, "Solid flux conserver": Ti0 0
 - **Separatrix**: the boundary between closed field lines and those that end on the wall.
 - **Energy confinement time**: how long the plasma would keep its heat if heating stopped.
 - **Triple product**: density x temperature x confinement time, one number for closeness to fusion conditions.
+
+## After the independent review (2026-12-23)
+
+- **Slot posts:** S10 slide 6 (plan view, 12-01-2006) shows 32 green squares, about 3 cm wide, on a circle of radius 0.58 m in the slot. The slide does not name them. Slide 18 calls the slot supports "posts". Count and size are read off the figure.
+- **Ports:** the same slide shows 16 port positions. Their sizes differ; the page draws them alike.
+- **Coil count:** the numbers on S10 slide 18 (1, 2, 3A to 3D, 7 and further ones) support 1 solenoid, 2 gun coils, 2 outside coils and 4 lower coils. The flat coil has four sections.
+- **Highest values:** S10 slide 13 marks its "New" column "not simultaneously". The page says so with the records.
+- **Density:** 2 to 3 × 10²⁰ m⁻³ in the hottest pulses (S8 p. 8), against 1 to 2 × 10²⁰ in the S10 table.
+- **Modular bank:** S7 used it together with the formation bank for a 500 µs, 540 kA pulse, not only to sustain the plasma.
+- **Ions:** the 100 to 200 eV ions of S8 (pp. 12 and 13) belong to pulses with electrons at 100 to 300 eV. The two followed each other closely.
