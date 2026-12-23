@@ -1,0 +1,234 @@
+{
+ "ready": "window.__app && window.__app.ready()",
+ "scenarios": [
+  {
+   "name": "smoke",
+   "w": 1440,
+   "h": 900,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "smoke.js"
+     ]
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    },
+    {
+     "shot": "apart"
+    },
+    {
+     "keys": [
+      "Escape"
+     ]
+    },
+    {
+     "js": "return (__app.iso.step == null && __app.iso.apart ? 'PASS' : 'FAIL') + ' Esc 1 leaves the step, stays apart'"
+    },
+    {
+     "keys": [
+      "Escape"
+     ]
+    },
+    {
+     "js": "return (!__app.iso.apart ? 'PASS' : 'FAIL') + ' Esc 2 puts it back together'"
+    },
+    {
+     "keys": [
+      "Escape",
+      "Escape",
+      "Escape"
+     ]
+    },
+    {
+     "js": "return (!__app.iso.part && !__app.state.select ? 'PASS' : 'FAIL') + ' more Escs leave inspect and clear the selection'"
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    },
+    {
+     "shot": "home"
+    }
+   ]
+  },
+  {
+   "name": "study",
+   "w": 1440,
+   "h": 900,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "study.js"
+     ]
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "study-phone",
+   "w": 390,
+   "h": 844,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "study.js"
+     ]
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    }
+   ],
+   "dpr": 2,
+   "mobile": true
+  },
+  {
+   "name": "regress",
+   "w": 1440,
+   "h": 900,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "regress.js"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "workspace",
+   "w": 1440,
+   "h": 900,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "workspace.js"
+     ]
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "exploded",
+   "w": 1280,
+   "h": 800,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "explode.js"
+     ]
+    },
+    {
+     "shot": "exploded"
+    }
+   ],
+   "hash": "#explode=1.6"
+  },
+  {
+   "name": "phone",
+   "w": 390,
+   "h": 844,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "phone.js"
+     ]
+    },
+    {
+     "shot": "phone-inspect"
+    },
+    {
+     "js": "document.getElementById('inspPanel').scrollIntoView();"
+    },
+    {
+     "shot": "phone-record"
+    }
+   ],
+   "hash": "#part=conserver",
+   "dpr": 2,
+   "mobile": true
+  },
+  {
+   "name": "tablet",
+   "w": 820,
+   "h": 1180,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "layout.js"
+     ]
+    },
+    {
+     "shot": "tablet"
+    }
+   ],
+   "mobile": true
+  },
+  {
+   "name": "motion",
+   "w": 1280,
+   "h": 800,
+   "steps": [
+    {
+     "js": "const id=__app.phases.length; const t0=performance.now(); let n=0,worst=0,last=t0; __app.setPhase(__app.phases.at(-1).id); while(performance.now()-t0<1500){await new Promise(r=>requestAnimationFrame(r));const t=performance.now();worst=Math.max(worst,t-last);last=t;n++} return (__app.state.phase.id===__app.phases.at(-1).id && n>10 ? 'PASS' : 'FAIL')+' the scale change animates ('+n+' frames, longest '+Math.round(worst)+' ms)'"
+    },
+    {
+     "shot": "motion"
+    }
+   ]
+  }
+ ]
+}

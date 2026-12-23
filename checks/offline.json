@@ -1,0 +1,24 @@
+{
+ "entry": "SSPX.html",
+ "localFile": true,
+ "scenarios": [
+  {
+   "name": "offline",
+   "w": 1440,
+   "h": 900,
+   "reduced": true,
+   "steps": [
+    {
+     "js": "return document.querySelectorAll('script[src], link[rel=stylesheet]').length===0?'PASS no external files':'FAIL external dependency'"
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "fixture.js",
+      "study.js"
+     ]
+    }
+   ]
+  }
+ ]
+}
