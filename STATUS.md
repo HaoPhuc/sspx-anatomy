@@ -1,6 +1,6 @@
 # Status
 
-SSPX study page. Local only: nothing is pushed or published.
+SSPX study page.
 
 ## Done
 - Research: docs/evidence.md (sources S1 to S14, opened 2026-12-22).
