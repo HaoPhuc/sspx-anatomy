@@ -8,7 +8,7 @@ SSPX study page.
 - Checks pass: data (release), curves, smoke, regress, study, workspace, exploded, phone, tablet, motion, offline copy, layout gates in four themes.
 - Independent review of numbers, drawing and page; findings fixed (docs/evidence.md, last section).
 - README.md, AGENTS.md and the hub folder (renders and hub entry).
-- 2026-12-24: shared features added (inspection tools, sheets, voice, hand control, Install, chart tab). The parity check passes.
+- 2026-12-24: shared features added (inspection tools, sheets, voice, hand control, Install, chart tab). The parity check passes. Not tested: a real camera or microphone.
 
 ## Next
 - Nothing planned. Data gaps are listed in README.md.

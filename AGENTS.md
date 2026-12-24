@@ -22,7 +22,7 @@ A study page about SSPX as it was in about 2006 and 2007. Sources were read on 2
 - `PHASES` drive the step bar. A mesh with `phases` shows only in those steps.
 - Glows are light. Field lines and arrows use `sign: true`. **Glow** hides both.
 - `joints.js` lists the drawn joints for Install. A side names a part, piece and sub-part of the model. A source tag means the source describes the connection. Do not add joint hardware that nobody published.
-- `checks/parity.json` tests the features that every machine in the hub shares. `exempt.json` lists gate checks that do not apply to Install, with the reason.
+- `checks/parity.json` tests the features that every machine in the hub shares. The `parity` files are unchanged copies from the skill: do not edit them here. `exempt.json` lists gate checks that do not apply to Install, with the reason.
 - `checks/fixture.js` holds the few machine-specific test inputs. The suites read the rest from the page.
 - The viewer (`index.html`, `kit.js`, `lawson.js`, `study.css`, `checks/`) is a near copy of the one in `z-machine-anatomy` and `fuze-anatomy`. Fix a shared bug in all three.
 
@@ -31,7 +31,7 @@ A study page about SSPX as it was in about 2006 and 2007. Sources were read on 2
 Node 18+ and Chrome, Chromium or Edge. No packages. Run browser suites one at a time.
 
 ```bash
-node checks/check-data.mjs data.js --cite-file index.html --release
+node checks/check-data.mjs data.js joints.js --cite-file index.html --release
 node checks/lawson.mjs
 node checks/check.mjs . checks/parity.json out/parity
 ONLY=smoke,regress node checks/check.mjs . checks/smoke.json out/smoke
