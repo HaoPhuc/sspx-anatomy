@@ -275,6 +275,9 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 .blueprint #card.inspecting #schematic{left:34px;bottom:78px}
 #card.inspecting.pinned:not(.compact) #schematic{max-width:min(48%,420px)}
 #card.compact #schematic{bottom:46px!important;left:14px!important;max-width:calc(100% - 28px)}
+#card.inspecting #schematic{padding:4px 9px;border-radius:7px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink)}
+.blueprint #card.inspecting #schematic{border-radius:0}
+.blueprint #card.inspecting #sheets:not(.dock){top:calc(var(--bar-height) + 89px)}
 #card.docked #schematic{bottom:calc(30% + 8px)!important}
 #card.sheet-up #schematic{visibility:hidden}
 #card #gSelected{top:calc(var(--tools-bottom,74px) + 26px)}
@@ -367,3 +370,5 @@ table.points small{display:block;font-size:12px;font-weight:400;color:var(--mute
  :is(#card,#inspPanel) a.chip{min-height:0!important;display:inline-block}
 }
 @media (prefers-reduced-motion:no-preference){.phasebar p{transition:none}}
+
+@media(max-width:420px){.top #tsDocs svg{display:none}.top .ts-tabs{overflow-x:auto;scrollbar-width:none}}

@@ -1868,7 +1868,7 @@ function setupInput(){
   const run=el('button','primary','Run'),listen=el('button','','Listen'),note=el('p');
   const actions={home:'bHome',cutaway:'bCut',explode:'bExplode',ghost:'bGhost',done:'bDone','take apart':'bApart','zoom in':'bZoomIn','zoom out':'bZoomOut',
      'outer vessel':'bOuterVessel','next piece':'bNext','previous piece':'bPrev','all pieces':'bAll','next step':'bStepNext','previous step':'bStepPrev',
-     'tidy':'bTidy','close all':'bCloseAll',sheets:'bSheets',install:'tsInstall',study:'tsExplore',story:'tStory','lawson chart':'tChart',install:'tsInstall',glow:'plasmaSwitch',forward:'bPhaseNext',backward:'bPhasePrev',orbit:'bOrbit'};
+     'tidy':'bTidy','close all':'bCloseAll',sheets:'bSheets',install:'tsInstall',study:'tsExplore',story:'tStory','lawson chart':'tChart',glow:'plasmaSwitch',forward:'bPhaseNext',backward:'bPhasePrev',orbit:'bOrbit'};
   const execute=()=>{
    const q=input.value.toLowerCase().replace(/[.!?]/g,'').trim();
    if(install.open&&q!=='install')closeInstall();

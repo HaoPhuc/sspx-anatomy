@@ -23,4 +23,30 @@ for (const [name, open, isOpen] of [['chart', () => A.setChart(true), () => A.st
   const before = location.hash; open(); await settle(); await backTo();
   ok(!isOpen() && location.hash === before, `Back closes the ${name} and returns to the same view`);
 }
+// The shared tools: Install, the small chart, zooming to a sub-part and typed commands.
+const id = (x) => document.getElementById(x), J = A.joints.JOINTS;
+A.setChart(true); await settle(); A.openInstall(); await settle();
+ok(A.install.open && !A.state.chart && !id('install').hidden, 'Install closes the large chart');
+ok(/schematic/i.test(id('install').textContent.slice(0, 600)), 'Install says at the top that it is schematic');
+const kit = A.kitOf(J.map((j) => j.id)), seen = new Map();
+for (const j of J) for (const k of j.kit) { const key = k.from.join('|'), n = k.qty * j.places; seen.set(key, k.share ? (seen.get(key) || 0) + n : Math.max(seen.get(key) || 0, n)); }
+ok(kit.length === seen.size && kit.every((L) => L.total > 0) && kit.reduce((n, L) => n + L.total, 0) === [...seen.values()].reduce((a, b) => a + b, 0), `the kit counts each drawn component once (${kit.length} lines)`);
+ok(J.every((j) => j.kit.every((k) => A.piecesOf.get(k.from[0])?.some((pc) => pc.userData.label === k.from[1] && pc.children.some((m) => m.userData.sub === k.from[2])))), 'every kit line is a drawn component');
+press('Escape'); await settle(); ok(!A.install.open, 'Escape closes Install');
+const lost = [];
+for (const j of J) { A.openInstall(); A.openJoint(j.id); [...document.querySelectorAll('#instDoc button')].find((b) => /3D view/.test(b.textContent)).click(); await settle(); if (A.install.open || A.iso.part !== j.pieces[0][0]) lost.push(j.id); }
+ok(!lost.length, `Show in the 3D view works for all ${J.length} interfaces ${lost.join(', ')}`);
+A.endInspect(); await settle();
+A.inspect(FX.inspect); A.setApart(true); await settle(); const far = A.goal.zoom; A.showMe(FX.order[0]); await settle();
+ok(A.goal.zoom > far && location.hash.includes('show='), 'Zoom to a sub-part moves closer and is in the link');
+const near = location.hash; A.endInspect(); await settle(); A.applyLink(near); await settle(); ok(A.hud.zoom === FX.order[0], 'the link restores the zoom');
+press('Escape'); await settle(); ok(A.iso.part && !A.hud.zoom, 'Escape first leaves the zoom');
+A.endInspect(); await settle(); id('tChart').click(); await settle(); const small = location.hash;
+A.showPane('machine'); await settle(); A.applyLink(small); await settle();
+ok(document.querySelector('#inspBody svg.lawson') && !A.state.chart, 'the small chart is in the link');
+A.showPane('machine');
+const say = async (text) => { id('bVoice').click(); const i = document.querySelector('#dialog input'); i.value = text; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await settle(); };
+const target = A.docs.PARTS[0]; await say('inspect ' + target.name); ok(A.iso.part === target.id, 'a typed command inspects a part');
+await say('install'); ok(A.install.open, 'a typed command opens Install'); A.closeInstall();
+await say('story'); ok(A.state.story && !A.install.open, 'a typed command opens the story'); A.endInspect(); A.showPane('machine'); await settle();
 return out;
