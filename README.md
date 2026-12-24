@@ -16,7 +16,11 @@ Open `index.html` in a browser. There is no build step and nothing to install. `
 | Show or hide the light | **Glow** (P) in the cutaway: gas, plasma, current and field lines |
 | Read about a part | Click it, then **Inspect component**, or press I |
 | Find a part | `/`, then type |
-| Read the story or the chart | **Story** and **Lawson chart** (L) in the top bar |
+| Open data sheets | While inspecting, click a sub-part. S shows or hides all sheets, L tidies them, Z zooms to a sub-part |
+| Take a part apart | **Take apart** (T) while inspecting, then the step arrows |
+| Read the story or the chart | **Story** and **Lawson chart** (L) in the top bar. On small phones, use the tabs of the panel |
+| List the joints | **Install**: 15 places where drawn parts meet, with counts from the drawing |
+| Use voice or a hand | V and X. Both are off until you switch them on |
 | Change the look | The cube menu: Colour, Greyscale, Blueprint, Hologram |
 | Share a view | **Copy link** |
 
@@ -29,6 +33,10 @@ Open `index.html` in a browser. There is no build step and nothing to install. `
 | Ring radius 0.31 m, half thickness 0.17 m | Shape of the field lines | Plasma colour, glow and brightness |
 
 Glows, field lines and arrows are illustrations, not simulations.
+
+Install is a reference and not a work instruction. Seals, fasteners and torques read "Awaiting owner data".
+
+Voice uses the speech service of the browser, which may send audio off the device. Hand control downloads MediaPipe when you enable the camera. The video stays on the device.
 
 ## Evidence
 
@@ -63,6 +71,7 @@ No photograph, drawing or CAD file from a source is included.
 | `data.js` | All text, values, sources, steps, story and chart points |
 | `machine.js`, `kit.js` | The model and its geometry helpers |
 | `lawson.js` | The Lawson chart |
+| `joints.js` | The drawn joints for Install |
 | `workspace.css`, `study.css`, `fonts.css` | Look, layout, embedded fonts |
 | `vendor/` | Three.js r160 (MIT) |
 | `checks/` | Test suites, see `AGENTS.md` |
