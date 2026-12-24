@@ -4,7 +4,8 @@ const vw = innerWidth, vh = innerHeight, cv = document.querySelector('canvas').g
 ok(document.documentElement.scrollWidth <= vw, `no sideways scroll at ${vw}×${vh}`);
 // Give the machine the screen: the view, and the part of it nothing covers, keep most of the window on any size.
 ok(cv.width * cv.height >= 0.45 * vw * vh, `the view keeps ${Math.round((100 * cv.width * cv.height) / (vw * vh))}% of the window`);
-ok((fr.right - fr.left) * (fr.bottom - fr.top) >= (vw < 660 ? 0.3 : 0.4) * vw * vh, `the free view keeps ${Math.round((100 * (fr.right - fr.left) * (fr.bottom - fr.top)) / (vw * vh))}% of the window`);
+// Sheets that were kept open take a column of the view, as on every machine page.
+ok((fr.right - fr.left) * (fr.bottom - fr.top) >= (vw < 660 || A.iso.pins.length ? 0.3 : 0.4) * vw * vh, `the free view keeps ${Math.round((100 * (fr.right - fr.left) * (fr.bottom - fr.top)) / (vw * vh))}% of the window`);
 const controls = [...document.querySelectorAll('button, select, input, a[href]')].filter((e) => e.offsetParent && shown(e) && !e.closest('.skip'));
 if (matchMedia('(pointer: coarse)').matches) {
   const small = controls.filter((e) => !e.matches('a.chip') && e.getBoundingClientRect().height < 44); // a source link in a sentence is exempt (WCAG 2.5.8)

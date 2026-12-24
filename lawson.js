@@ -35,26 +35,26 @@
 
   function draw(host, points, o) {
     const w = Math.max(280, o.width), h = Math.max(300, o.height), small = w < 560;
-    const head = small ? 104 : 92, m = { l: small ? 52 : 74, r: small ? 14 : 34, t: head, b: small ? 52 : 62 };
+    const head = o.compact ? 96 : small ? 104 : 92, m = { l: small ? 52 : 74, r: small ? 14 : 34, t: head, b: small ? 52 : 62 };
     const x = (T) => m.l + (Math.log10(T / X[0]) / Math.log10(X[1] / X[0])) * (w - m.l - m.r);
     const y = (n) => h - m.b - (Math.log10(n / Y[0]) / Math.log10(Y[1] / Y[0])) * (h - m.t - m.b);
     host.replaceChildren();
     const title = document.createElement('div'); title.className = 'ch-head';
-    title.innerHTML = '<h2>How close to a burning plasma?</h2><p class="ch-legend"></p>';
+    title.innerHTML = (o.compact ? '' : '<h2>How close to a burning plasma?</h2>') + '<p class="ch-legend"></p>';
     const lg = title.querySelector('p');
     const key = (cls, d, text) => { const k = document.createElement('span'), v = s('svg', { viewBox: '-9 -9 18 18', 'aria-hidden': 'true' }); v.append(s('path', { d, class: cls })); k.append(v, text); lg.append(k); };
     key('own', SHAPE[points.find((p) => p.own).kind](6), 'This machine'); key('ref', SHAPE.magnetic(5), 'Others, magnetic: τ of energy'); key('ref', SHAPE.pulsed(5), 'Others, pulsed: τ of the pulse');
     host.append(title);
-    const g = s('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: 'group', 'aria-label': 'Temperature against density times confinement time. The table beside the chart has the same values.' });
+    const g = s('svg', { class: 'lawson', viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: 'group', 'aria-label': 'Temperature against density times confinement time. The table beside the chart has the same values.' });
     for (let e = -1; e <= 2; e++) { const T = 10 ** e, px = x(T); g.append(s('line', { class: 'grid', x1: px, x2: px, y1: m.t, y2: h - m.b }), s('text', { class: 'tick', x: px, y: h - m.b + 18, 'text-anchor': 'middle' }, num(T))); }
     for (let e = 15; e <= 23; e += small ? 2 : 1) { const py = y(10 ** e); g.append(s('line', { class: 'grid', x1: m.l, x2: w - m.r, y1: py, y2: py }), s('text', { class: 'tick', x: m.l - 9, y: py + 4, 'text-anchor': 'end' }, `10${sup(e)}`)); }
     g.append(s('text', { class: 'axis', x: (m.l + w - m.r) / 2, y: h - 12, 'text-anchor': 'middle' }, 'Ion temperature T (keV)'));
     g.append(s('text', { class: 'axis', x: small ? 12 : 24, y: m.t - 12, 'text-anchor': 'start' }, 'Density × time n·τ (m⁻³ s)'));
-    const clip = s('clipPath', { id: 'lawson-clip' }); clip.append(s('rect', { x: m.l, y: m.t, width: w - m.l - m.r, height: h - m.t - m.b })); g.append(clip);
+    const clipId = o.compact ? 'lawson-clip-small' : 'lawson-clip', clip = s('clipPath', { id: clipId }); clip.append(s('rect', { x: m.l, y: m.t, width: w - m.l - m.r, height: h - m.t - m.b })); g.append(clip);
     for (const c of CURVES) {
       let d = '', pen = false;
       for (let i = 0; i <= 260; i++) { const T = X[0] * (X[1] / X[0]) ** (i / 260), n = c.f(T); if (n == null || n > 1e26) { pen = false; continue; } if (!pen && i) d += `M${x(T).toFixed(1)} -2000`; d += `${pen || i ? 'L' : 'M'}${x(T).toFixed(1)} ${Math.max(-2000, y(n)).toFixed(1)}`; pen = true; }
-      g.append(s('path', { class: `curve ${c.id}`, d, 'stroke-dasharray': c.dash, 'clip-path': 'url(#lawson-clip)' }));
+      g.append(s('path', { class: `curve ${c.id}`, d, 'stroke-dasharray': c.dash, 'clip-path': `url(#${clipId})` }));
     }
     // Curve names sit at the hot end, where the three curves are apart.
     const name = (T, n, dx, dy, anchor, text) => g.append(s('text', { class: 'cname', x: x(T) + dx, y: y(n) + dy, 'text-anchor': anchor }, text));
