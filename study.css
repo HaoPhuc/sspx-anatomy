@@ -277,7 +277,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 #card.compact #schematic{bottom:46px!important;left:14px!important;max-width:calc(100% - 28px)}
 #card.inspecting #schematic{padding:4px 9px;border-radius:7px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink)}
 .blueprint #card.inspecting #schematic{border-radius:0}
-.blueprint #card.inspecting #sheets:not(.dock){top:calc(var(--bar-height) + 89px)}
+.blueprint #card.inspecting #sheets:not(.dock){top:calc(var(--bar-height) + 89px);bottom:116px}
 #card.docked #schematic{bottom:calc(30% + 8px)!important}
 #card.sheet-up #schematic{visibility:hidden}
 #card #gSelected{top:calc(var(--tools-bottom,74px) + 26px)}
@@ -304,7 +304,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 .chapter .claimnote{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--hi-text)}
 
 /* ---------- Story ---------- */
-#inspBody .chapter{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--edge)}
+#inspBody .chapter{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--edge)}
 #inspBody .chapter.claims{padding-left:12px}
 #inspBody .chapter:last-child{border-bottom:0}
 #inspBody .chapter h3{margin:0 0 6px;font:650 15px/1.35 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
@@ -371,4 +371,30 @@ table.points small{display:block;font-size:12px;font-weight:400;color:var(--mute
 }
 @media (prefers-reduced-motion:no-preference){.phasebar p{transition:none}}
 
+/* Six top links and seven tools share one row: the search field folds first, then the labels. */
+@media(min-width:961px) and (max-width:1340px){
+ .app .top #bFind{flex:0 0 34px;padding:0;margin:0;justify-content:center;border:none;background:none}
+ .app .top #bFind :is(span,kbd){display:none}
+}
+@media(min-width:961px) and (max-width:1120px){
+ .top .ts-r1{column-gap:10px}
+ .top .brand{padding-right:10px}
+ .top .brand h1{font-size:19px}
+ .top .ts-tabs{gap:0}
+ .top .ts-tabs > :is(button,a){padding-inline:8px;font-size:13px}
+ .top #tsDocs svg,.top #bLook .lbl{display:none}
+ .top .ts-util{gap:1px}
+ .top .ts-util #bLook,.top .ts-util #bLinkHere{margin-inline:2px;padding:0 8px}
+}
+/* The narrowest phones: Story and Lawson chart stay in the panel tabs below the model. */
+@media(max-width:389px){.top :is(#tsStory,#tsChart){display:none!important}}
+/* The status bar lies over the foot of the view on wide screens: sheets end above it. */
+@media(min-width:961px){
+ #card.inspecting #sheets:not(.dock){bottom:56px}
+ #card #sheets.dock{bottom:42px}
+ #card.docked #schematic{bottom:calc(30% + 50px)!important}
+}
+.blueprint #card.inspecting #sheets:not(.dock){bottom:116px}
+#sheetList > .sheet{flex:none}
+#install :is(.inst-grp legend small,.inst-j .id,.is-sheet .small,.is-sheet .mono,.is-sheet table,.chip,.await){font-size:12px}
 @media(max-width:420px){.top #tsDocs svg{display:none}.top .ts-tabs{overflow-x:auto;scrollbar-width:none}}

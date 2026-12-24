@@ -981,7 +981,7 @@ function insets() {
  const under=note?stageBox.bottom-note.top+6:0; // "schematic" stays readable under an inspected part
  return {l:0,r:kept&&!dock?Math.min(W*.45,$('sheets').offsetWidth+24):0,
  t:Math.max(0,top.getBoundingClientRect().bottom-stageBox.top,!on&&note?note.bottom-stageBox.top:0)+6,
- b:!on?Math.max(0,stageBox.bottom-low)+6:Math.max(dock?H*.30+10:narrow()?54:$('statbar').offsetHeight+24,hud.expanded?0:under)};
+ b:!on?Math.max(0,stageBox.bottom-low)+6:Math.max(dock?H*.30+10+$('statbar').offsetHeight:narrow()?54:$('statbar').offsetHeight+24,hud.expanded?0:under)};
 }
 function shownMesh(m){
  const pc=m.userData.piece,id=m.userData.part;

@@ -1,0 +1,1 @@
+[{"check":"^install: the 3D view is drawn|^install: the view gets","reason":"Install replaces the 3D view"}]

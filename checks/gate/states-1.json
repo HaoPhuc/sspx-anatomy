@@ -1,0 +1,7 @@
+{
+ "home": "",
+ "cut": "A.setMode('cut')",
+ "inspect": "A.inspect('inner')",
+ "sheets": "A.closeInstall();A.setChart(false);A.inspect('inner');A.setApart(true);for(const s of A.docs.ORDER['inner'].slice?[]:[...new Set(A.piecesOf.get('inner')[0].children.map(m=>m.userData.sub))].slice(0,2))A.keep(s)",
+ "lawson tab": "A.endInspect();document.getElementById('tChart').click()"
+}
