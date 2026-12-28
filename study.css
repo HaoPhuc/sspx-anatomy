@@ -351,9 +351,8 @@ table.points small{display:block;font-size:12px;font-weight:400;color:var(--mute
 @media(max-width:960px){#schematic{left:20px}#card.inspecting #schematic{bottom:12px}}
 @media(max-width:660px){
  .view{height:clamp(460px,66svh,660px)}
- .triad,#spreadWrap{display:none!important}
  #card:not(.inspecting) #toolbar{left:12px;right:12px;width:auto;max-width:none}
- #card #toolbar #rowExplore:not([hidden]){max-width:calc(100% - var(--inset)*2);flex-wrap:wrap;width:max-content}
+ #card #toolbar #rowExplore:not([hidden]){max-width:calc(100% - var(--inset)*2 - 78px);flex-wrap:wrap;width:max-content}
  #toolbar #rowExplore :is(#bExplode,#bCut) .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  #toolbar #rowExplore :is(#bExplode,#bCut){min-width:44px;padding:0 10px;justify-content:center}
  .phasebar{width:calc(100% - 20px);padding:4px 2px;font-size:12.5px;line-height:1.35}
@@ -398,3 +397,16 @@ table.points small{display:block;font-size:12px;font-weight:400;color:var(--mute
 #sheetList > .sheet{flex:none}
 #install :is(.inst-grp legend small,.inst-j .id,.is-sheet .small,.is-sheet .mono,.is-sheet table,.chip,.await){font-size:12px}
 @media(max-width:420px){.top #tsDocs svg{display:none}.top .ts-tabs{overflow-x:auto;scrollbar-width:none}}
+
+/* Shared fixes: 12 px is the smallest text in Explode and Install, and on a phone the Spread slider has a row of its own. */
+#toolbar .slide,#toolbar .slide output{font-size:12px}
+#install :is(small,span,td,th,dd,.chip){font-size:max(12px,1em)}
+@media(max-width:660px){
+ #toolbar #rowExplore #spreadWrap:not([hidden]){flex:1 0 100%;height:auto;min-height:62px;margin:4px 0 0;padding:4px 6px 0;border-left:0}
+ #toolbar #rowExplore #spreadWrap input{width:100%}
+}
+@media(max-width:360px){
+ #toolbar #rowExplore #bOuterVessel{min-width:44px;padding:0 10px;justify-content:center}
+ #toolbar #rowExplore #bOuterVessel .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #toolbar #rowExplore #spreadWrap:not([hidden]){min-height:40px}
+}

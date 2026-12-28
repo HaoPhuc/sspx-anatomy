@@ -36,7 +36,7 @@ node checks/lawson.mjs
 node checks/check.mjs . checks/parity.json out/parity
 ONLY=smoke,regress node checks/check.mjs . checks/smoke.json out/smoke
 ONLY=study node checks/check.mjs . checks/smoke.json out/study
-ONLY=workspace,exploded node checks/check.mjs . checks/smoke.json out/workspace
+ONLY=workspace,exploded,vessel node checks/check.mjs . checks/smoke.json out/workspace
 ONLY=study-phone,phone node checks/check.mjs . checks/smoke.json out/phone
 ONLY=tablet,motion node checks/check.mjs . checks/smoke.json out/motion
 node checks/pack.mjs && node checks/check.mjs . checks/offline.json out/offline

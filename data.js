@@ -229,5 +229,5 @@
     ],
   };
 
-  root.MACHINE_DOCS = { MACHINE, PHASES, STORY, LAWSON, SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN, VESSEL_VIEW: null };
+  root.MACHINE_DOCS = { MACHINE, PHASES, STORY, LAWSON, SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN, VESSEL_VIEW: { label: 'Vacuum vessel', parts: ['vessel'] } };
 })(typeof window !== 'undefined' ? window : globalThis);
